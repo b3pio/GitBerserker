@@ -1,9 +1,9 @@
 # GitBerserker
 
-A fast, private desktop git client for Windows and Linux. It has the tools of a professional git client
-(commit graph, line staging, conflict editor, interactive rebase, pull requests) and none of the accounts,
-telemetry, licence checks or paywalls. The engine is Rust and drives the real `git` command line; the
-interface is React in a Tauri window.
+A fast, private desktop git client for Windows and Linux, and a free, open-source alternative to GitKraken.
+It has the tools of a professional git client (commit graph, line staging, conflict editor, interactive
+rebase, pull requests) and none of the accounts, telemetry, licence checks or paywalls. The engine is Rust
+and drives the real `git` command line; the interface is React in a Tauri window.
 
 ## Features
 
