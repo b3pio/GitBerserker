@@ -1,0 +1,44 @@
+[package]
+name = "gitberserker"
+version = "1.0.0"
+description = "GitBerserker: a private git client"
+authors = ["GitBerserker contributors"]
+license = "GPL-3.0-or-later"
+repository = "https://github.com/b3pio/GitBerserker"
+edition = "2021"
+
+[workspace]
+members = [".", "crates/berserker-core"]
+resolver = "2"
+
+[lib]
+# The `_lib` suffix keeps the lib name unique from the bin name on Windows,
+# see https://github.com/rust-lang/cargo/issues/8519
+name = "gitberserker_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-notification = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+notify = "8"
+berserker-core = { path = "crates/berserker-core" }
+portable-pty = "0.9"
+ureq = { version = "3", features = ["json"] }
+# Credential Manager on Windows, the Secret Service (GNOME Keyring, KWallet) on Linux.
+keyring = { version = "3", features = ["windows-native", "sync-secret-service", "crypto-rust"] }
+tauri-plugin-single-instance = "2"
+sha2 = "0.10"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true

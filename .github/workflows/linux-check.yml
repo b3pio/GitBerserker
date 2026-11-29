@@ -1,0 +1,75 @@
+# Checks the Linux build on pushes to main and on pull requests: builds the packages, runs the tests,
+# keeps a token in a real keyring and starts the AppImage on a virtual display. The logs and a screenshot
+# are attached to the run as artifacts. Nothing is published.
+name: Linux check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config file patchelf libfuse2 \
+            libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev libdbus-1-dev \
+            xvfb dbus-x11 imagemagick gnome-keyring
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build the packages
+        run: |
+          set -o pipefail
+          mkdir -p logs
+          pnpm tauri build --bundles appimage,deb,rpm 2>&1 | tee logs/build.log
+
+      - name: Run the tests
+        run: |
+          set -o pipefail
+          cargo test --manifest-path src-tauri/Cargo.toml --workspace --no-fail-fast 2>&1 | tee logs/tests.log
+
+      - name: Keep a token in the keyring
+        run: |
+          set -o pipefail
+          dbus-run-session -- bash -c 'echo -n ci | gnome-keyring-daemon --unlock --components=secrets > /dev/null && cargo test --manifest-path src-tauri/Cargo.toml -p gitberserker the_keyring_keeps_tokens -- --ignored' 2>&1 | tee logs/keyring.log
+
+      - name: Start the AppImage
+        run: |
+          image=$(ls src-tauri/target/release/bundle/appimage/*.AppImage | head -n 1)
+          dbus-run-session -- xvfb-run -a -s "-screen 0 1500x920x24" bash scripts/linux-smoke.sh "$image" smoke
+
+      - name: Keep the logs and the screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-check
+          path: |
+            logs/
+            smoke/run.log
+            smoke/shot.png
+          if-no-files-found: ignore

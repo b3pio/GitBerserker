@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <g id="axe">
+      <rect x="-30" y="-470" width="60" height="890" rx="30"/>
+      <path d="M-26 -466L-120 -478C-150 -482 -172 -494 -186 -510C-214 -440 -212 -330 -168 -256C-150 -302 -104 -360 -62 -378C-46 -384 -34 -390 -26 -396Z"/>
+    </g>
+    <mask id="axe-gap"><rect width="1024" height="1024" fill="#fff"/><circle cx="512" cy="512" r="256" fill="#000"/></mask>
+    <mask id="rim"><circle cx="512" cy="512" r="236" fill="#fff"/><circle cx="512" cy="512" r="198" fill="none" stroke="#000" stroke-width="16"/></mask>
+  </defs>
+  <g mask="url(#axe-gap)" fill="#D9A42B">
+    <use href="#axe" transform="translate(512 512) rotate(-30)"/>
+    <use href="#axe" transform="translate(512 512) scale(-1 1) rotate(-30)"/>
+  </g>
+  <circle cx="512" cy="512" r="236" fill="#D9A42B" mask="url(#rim)"/>
+  <g transform="translate(530.1 522.1) scale(0.8)" fill="#fff">
+    <path d="M-62 128V-128M-62 64C-62 -6 78 6 78 -64" fill="none" stroke="#fff" stroke-width="54" stroke-linecap="round"/>
+    <circle cx="-62" cy="128" r="48"/>
+    <circle cx="-62" cy="-128" r="48"/>
+    <circle cx="78" cy="-64" r="48"/>
+  </g>
+</svg>

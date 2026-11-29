@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <g id="axe">
+      <rect x="-46" y="-480" width="92" height="940" rx="46"/>
+      <path d="M-35 -475L-162 -491C-202 -497 -232 -513 -251 -534C-289 -440 -286 -292 -227 -192C-202 -254 -140 -332 -84 -356C-62 -364 -46 -372 -35 -381Z"/>
+    </g>
+    <mask id="axe-gap"><rect width="1024" height="1024" fill="#fff"/><circle cx="512" cy="512" r="310" fill="#000"/></mask>
+  </defs>
+  <g mask="url(#axe-gap)" fill="#D9A42B">
+    <use href="#axe" transform="translate(512 512) rotate(-32)"/>
+    <use href="#axe" transform="translate(512 512) scale(-1 1) rotate(-32)"/>
+  </g>
+  <circle cx="512" cy="512" r="280" fill="#D9A42B"/>
+  <g transform="translate(532.2 524.3) scale(0.914)" fill="#fff">
+    <path d="M-62 128V-128M-62 64C-62 -6 78 6 78 -64" fill="none" stroke="#fff" stroke-width="64" stroke-linecap="round"/>
+    <circle cx="-62" cy="128" r="55"/>
+    <circle cx="-62" cy="-128" r="55"/>
+    <circle cx="78" cy="-64" r="55"/>
+  </g>
+</svg>

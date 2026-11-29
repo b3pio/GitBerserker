@@ -1,0 +1,129 @@
+{
+  // .jsonc theme format. The "berserker" section at the end is ours: other readers of the format ignore it.
+  "meta": {
+    "name": "Berserker Light",
+    "scheme": "light"
+  },
+  "themeValues": {
+    "root": {
+      // Core colors
+      "white": "#FFFFFF",
+      "black": "#000000",
+      "red": "#C0392B",
+      "orange": "#B9661E",
+      "yellow": "#A67C00",
+      "green": "#2E8B57",
+      "teal": "#1F8A7A",
+      "blue": "#2F6FB1",
+      "ltblue": "#2F6FB1",
+      "purple": "#6F4FD0",
+
+      // Background and panels
+      "app__bg0": "#F3F5F7",
+      "toolbar__bg0": "#E8ECF0",
+      "toolbar__bg1": "#E1E6EB",
+      "toolbar__bg2": "#DADFE5",
+      "panel__bg0": "#FFFFFF",
+      "panel__bg1": "#EEF1F4",
+      "panel__bg2": "#E4E8EC",
+      "glass": "#FFFFFF33",
+      "glass-inverse-10": "#0000001A",
+      "glass-inverse-5": "#0000000D",
+      "input__bg": "#FFFFFF",
+      "panel-accent": "@text-accent",
+      "panel-border": "fade(#000000, 10%)",
+      "section-border": "fade(#000000, 10%)",
+      "subtle-border": "fade(#000000, 5%)",
+      "modal-overlay-color": "rgba(20,25,32,.35)",
+
+      // Graph lanes: the format defines 0-9, Berserker also reads 10 and 11
+      "graph-color-0": "#2B6CB8",
+      "graph-color-1": "#1F8F63",
+      "graph-color-2": "#C23A68",
+      "graph-color-3": "#4F8FD0",
+      "graph-color-4": "#B13FA3",
+      "graph-color-5": "#5F7189",
+      "graph-color-6": "#3F4FD0",
+      "graph-color-7": "#5E8A1E",
+      "graph-color-8": "#1C8AA3",
+      "graph-color-9": "#7B4FC4",
+      "graph-color-10": "#17877A",
+      "graph-color-11": "#C4502A",
+      "stats-added-color": "@green",
+      "stats-deleted-color": "@red",
+      "stats-files-color": "@yellow",
+
+      // Text colors
+      ".text-color": "#1D232B",
+      "text-selected": "#0B0F14",
+      "text-normal": "@.text-color",
+      "text-secondary": "#5B6672",
+      "text-disabled": "#8D96A1",
+      "text-accent": "#9A6B18",
+      "text-inverse": "#FFFFFF",
+      "text-bright": "#FFFFFF",
+      "text-dimmed": "fade(@text-normal, 20%)",
+      "text-dimmed-selected": "fade(@text-dimmed, 50%)",
+      "text-selected-row": "@text-selected",
+
+      // Buttons
+      "btn-text": "@text-normal",
+      "btn-text-hover": "@text-selected",
+      "default-border": "@text-secondary",
+      "default-bg": "transparent",
+      "default-hover": "transparent",
+      "default-border-hover": "@text-selected",
+      "primary-border": "@text-accent",
+      "primary-bg": "fade(@text-accent, 14%)",
+      "primary-hover": "fade(@text-accent, 40%)",
+      "success-border": "@green",
+      "success-bg": "fade(@green, 14%)",
+      "success-hover": "fade(@green, 40%)",
+      "warning-border": "@orange",
+      "warning-bg": "fade(@orange, 14%)",
+      "warning-hover": "fade(@orange, 40%)",
+      "danger-border": "@red",
+      "danger-bg": "fade(@red, 14%)",
+      "danger-hover": "fade(@red, 40%)",
+
+      // Rows and actions
+      "hover-row": "fade(#000000, 5%)",
+      "selected-row": "fade(@text-accent, 14%)",
+      "selected-row-border": "none",
+      "danger-row": "fade(@red, 30%)",
+      "warning-row": "fade(@orange, 30%)",
+      "link-color": "#1F5E9E",
+      "form-control-focus": "@text-accent",
+      "scroll-thumb-border": "rgba(0,0,0,0)",
+      "scroll-thumb-bg": "fade(#000000, 20%)",
+      "card__bg": "@white",
+      "card-shadow": "rgba(20,25,32,.12)",
+      "wip-status": "fade(@text-accent, 40%)",
+      "checked-out": "fade(@text-accent, 25%)",
+      "filter-match": "fade(@text-accent, 35%)",
+
+      // Code editor and merge conflicts
+      "code-bg": "@app__bg0",
+      "code-foreground": "@text-normal",
+      "added-line": "fade(@green, 16%)",
+      "deleted-line": "fade(@red, 14%)",
+      "modified-line": "fade(#000000, 12%)",
+      "conflict-left-border-color": "@ltblue",
+      "conflict-left-color": "fade(@conflict-left-border-color, 16%)",
+      "conflict-right-border-color": "@purple",
+      "conflict-right-color": "fade(@conflict-right-border-color, 16%)",
+      "conflict-output-border-color": "@orange",
+      "conflict-output-color": "fade(@conflict-output-border-color, 16%)",
+
+      // Pull request pills; "merged" is also the colour of moved and renamed files in Berserker
+      "pull-request-open-color": "@green",
+      "pull-request-draft-color": "@text-secondary",
+      "pull-request-merged-color": "#6F4FD0"
+    },
+    "berserker": {
+      // Brand colour of the current branch, HEAD, primary buttons and the selection rail
+      "accent": "#9A6B18",
+      "accent-ink": "#FFFFFF"
+    }
+  }
+}

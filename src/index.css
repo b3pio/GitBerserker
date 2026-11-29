@@ -1,0 +1,249 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/geist-mono";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Inter Variable", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-mono: "Geist Mono Variable", "Cascadia Mono", Consolas, "DejaVu Sans Mono", ui-monospace, monospace;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  /* shadcn's "accent" is the hover surface; our brand colour is `brand` */
+  --color-accent: var(--hover);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-app: var(--app-bg);
+  --color-toolbar: var(--toolbar-bg);
+  --color-panel: var(--panel-bg);
+  --color-panel-2: var(--panel-bg-2);
+  --color-panel-3: var(--panel-bg-3);
+  --color-brand: var(--accent);
+  --color-brand-ink: var(--accent-ink);
+  --color-row-hover: var(--row-hover);
+  --color-row-selected: var(--row-selected);
+  --color-add: var(--add);
+  --color-del: var(--del);
+  --color-mod: var(--mod);
+  --color-conflict: var(--conflict);
+  --color-move: var(--move);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+/*
+ * Berserker Dark, so the first paint is right. The active theme (src/lib/theme.ts) overrides every variable
+ * below as an inline style on <html>; its values come from berserker-core's theme_file.rs.
+ */
+:root {
+  --app-bg: #131518;
+  --toolbar-bg: #0f1114;
+  --panel-bg: #191c20;
+  --panel-bg-2: #1f2328;
+  --panel-bg-3: #262b31;
+  --text: #e7e9ec;
+  --text-strong: #ffffff;
+  --text-muted: #9ba3ad;
+  --text-faint: #6a727c;
+  --border: rgb(255 255 255 / 0.08);
+  --accent: #d4a24c;
+  --accent-ink: #1a1305;
+  --row-hover: rgb(255 255 255 / 0.06);
+  --row-selected: rgb(212 162 76 / 0.16);
+  --add: #6cc48a;
+  --del: #e0625a;
+  --mod: #6fa8dc;
+  --conflict: #e59a4b;
+  --move: #b39dff;
+  --scroll-thumb: rgb(255 255 255 / 0.14);
+  --scroll-thumb-hover: rgb(255 255 255 / 0.28);
+  --lane-0: #5aa2e8;
+  --lane-1: #3db8a5;
+  --lane-2: #b88beb;
+  --lane-3: #ee7b55;
+  --lane-4: #a9d6f5;
+  --lane-5: #a8d45f;
+  --lane-6: #e7648f;
+  --lane-7: #4fc3d9;
+  --lane-8: #d96fc8;
+  --lane-9: #94a3b8;
+  --lane-10: #6f7df0;
+  --lane-11: #5fd0a0;
+  --lane-0-ink: #14161a;
+  --lane-1-ink: #14161a;
+  --lane-2-ink: #14161a;
+  --lane-3-ink: #14161a;
+  --lane-4-ink: #14161a;
+  --lane-5-ink: #14161a;
+  --lane-6-ink: #14161a;
+  --lane-7-ink: #14161a;
+  --lane-8-ink: #14161a;
+  --lane-9-ink: #14161a;
+  --lane-10-ink: #14161a;
+  --lane-11-ink: #14161a;
+
+  --background: var(--app-bg);
+  --foreground: var(--text);
+  --card: var(--panel-bg);
+  --card-foreground: var(--text);
+  --popover: var(--panel-bg-2);
+  --popover-foreground: var(--text);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-ink);
+  --secondary: var(--panel-bg-3);
+  --secondary-foreground: var(--text);
+  --muted: var(--panel-bg-3);
+  --muted-foreground: var(--text-muted);
+  --hover: var(--row-hover);
+  --accent-foreground: var(--text-strong);
+  --destructive: var(--del);
+  --input: rgb(255 255 255 / 0.16);
+  --ring: rgb(212 162 76 / 0.6);
+  --radius: 0.375rem;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    line-height: 1.35;
+    overflow: hidden;
+  }
+  html {
+    user-select: none;
+  }
+  input,
+  textarea,
+  .selectable,
+  .cm-editor {
+    user-select: text;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb);
+    border-radius: 6px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scroll-thumb-hover);
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+@layer utilities {
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .rule-b {
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+.cm-editor {
+  height: 100%;
+  font-size: 12.5px;
+}
+.cm-editor .cm-content,
+.cm-editor .cm-gutters {
+  font-family: var(--font-mono);
+}
+.cm-editor.cm-focused {
+  outline: none;
+}
+
+/* Code colours for the highlighter's tok-* classes. Theme files carry none, so these follow the scheme. */
+:root {
+  --syn-keyword: #8b3fbf;
+  --syn-string: #2f7d32;
+  --syn-number: #b45309;
+  --syn-comment: #7b8088;
+  --syn-function: #1d5fb8;
+  --syn-type: #a16207;
+  --syn-property: #0e7490;
+  --syn-operator: #6b4c9a;
+  --syn-meta: #9a3412;
+}
+:root.dark {
+  --syn-keyword: #c792ea;
+  --syn-string: #a5d6a7;
+  --syn-number: #f9a66c;
+  --syn-comment: #7f8796;
+  --syn-function: #82aaff;
+  --syn-type: #ffcb6b;
+  --syn-property: #7fdbca;
+  --syn-operator: #b4a7ff;
+  --syn-meta: #f78c6c;
+}
+.tok-keyword,
+.tok-modifier,
+.tok-controlKeyword,
+.tok-definitionKeyword { color: var(--syn-keyword); }
+.tok-string,
+.tok-string2,
+.tok-regexp,
+.tok-character { color: var(--syn-string); }
+.tok-number,
+.tok-bool,
+.tok-atom,
+.tok-literal { color: var(--syn-number); }
+.tok-comment,
+.tok-lineComment,
+.tok-blockComment,
+.tok-docComment { color: var(--syn-comment); font-style: italic; }
+.tok-variableName.tok-definition,
+.tok-function,
+.tok-macroName { color: var(--syn-function); }
+.tok-typeName,
+.tok-className,
+.tok-namespace { color: var(--syn-type); }
+.tok-propertyName,
+.tok-attributeName,
+.tok-labelName { color: var(--syn-property); }
+.tok-operator,
+.tok-punctuation.tok-definition { color: var(--syn-operator); }
+.tok-meta,
+.tok-tagName,
+.tok-heading { color: var(--syn-meta); }
+.tok-heading,
+.tok-strong { font-weight: 600; }
+.tok-emphasis { font-style: italic; }
+.tok-link,
+.tok-url { text-decoration: underline; }
+.tok-invalid { color: var(--del); }

@@ -1,0 +1,25 @@
+[package]
+name = "berserker-core"
+version = "1.0.0"
+edition = "2021"
+description = "GitBerserker engine: drives the git CLI and implements the graph, staging, undo, composer, rebase and conflict tools"
+authors = ["GitBerserker contributors"]
+license = "GPL-3.0-or-later"
+repository = "https://github.com/b3pio/GitBerserker"
+
+[lib]
+name = "berserker_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "berserk"
+path = "src/bin/berserk.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+encoding_rs = "0.8"
+chardetng = "0.1"
+
+[dev-dependencies]
