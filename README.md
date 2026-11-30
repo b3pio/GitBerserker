@@ -1,9 +1,42 @@
-# GitBerserker
+<h1 align="center">GitBerserker</h1>
+
+<p align="center">
+  <strong>A fully featured Berserker for Git forged to slay the Kraken: 'Advanced' level features with no paywall, no telemetry and no mercy.</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/b3pio/GitBerserker/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/b3pio/GitBerserker?label=release"></a>
+  <a href="https://github.com/b3pio/GitBerserker/actions/workflows/release.yml"><img alt="Release workflow" src="https://img.shields.io/github/actions/workflow/status/b3pio/GitBerserker/release.yml?label=Release&logo=github"></a>
+  <a href="https://github.com/b3pio/GitBerserker/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/b3pio/GitBerserker/total"></a>
+  <a href="LICENSE"><img alt="License: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue"></a>
+  <br>
+  <img alt="Windows and Linux desktop" src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux-desktop-0078D4">
+  <img alt="Built with Rust and Tauri" src="https://img.shields.io/badge/built%20with-Rust%20%2B%20Tauri-24C8DB?logo=tauri&logoColor=white">
+  <img alt="No telemetry" src="https://img.shields.io/badge/telemetry-none-brightgreen">
+  <img alt="No paywall" src="https://img.shields.io/badge/paywall-none-brightgreen">
+</p>
 
 A fast, private desktop git client for Windows and Linux, and a free, open-source alternative to GitKraken.
 It has the tools of a professional git client (commit graph, line staging, conflict editor, interactive
 rebase, pull requests) and none of the accounts, telemetry, licence checks or paywalls. The engine is Rust
 and drives the real `git` command line; the interface is React in a Tauri window.
+
+<p align="center">
+  <img alt="The commit graph with branches, remotes and stashes on the left and work in progress on the right" src="docs/screenshots/graph.png" width="900">
+  <br>
+  <em>Branches, history and your work in progress in one view.</em>
+</p>
+
+<table>
+  <tr>
+    <td width="50%"><img alt="Split diff with line staging" src="docs/screenshots/staging.png"></td>
+    <td width="50%"><img alt="The commit composer splitting work into several commits" src="docs/screenshots/composer.png"></td>
+  </tr>
+  <tr>
+    <td align="center"><em>Stage single lines or hunks in a unified or split diff.</em></td>
+    <td align="center"><em>Split your work into several commits with the composer.</em></td>
+  </tr>
+</table>
 
 ## Features
 
